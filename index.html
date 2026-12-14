@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2청2진 선교바자회 물품 사전접수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#EFF7E6;--leaf:#AED581;--deep:#3C6420;--ink:#1F2B17;--soft:#56654B;--line:#C9D9B8;--field:#7E9170;--paper:#fff;--err:#B3261E}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 130px}
+header{background:var(--leaf);margin-bottom:32px}
+header .in{max-width:640px;margin:0 auto;padding:44px 20px 30px}
+h1{font-size:clamp(27px,7.4vw,38px);line-height:1.25;font-weight:800;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:17px;font-weight:600;letter-spacing:0;margin-top:10px}
+.intro{margin:0 0 40px}
+.intro p{margin:0 0 14px}
+.intro .ex{color:var(--soft)}
+h2{font-size:23px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:52px 0 16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.q{margin:0 0 28px}
+.q>label,.q>legend{display:block;font-weight:700;padding:0;margin-bottom:8px}
+.q .hint{display:block;font-weight:400;font-size:15px;color:var(--soft);white-space:pre-line}
+input[type=text],select,textarea{width:100%;min-height:50px;padding:11px 14px;background:var(--paper);border:1.5px solid var(--field);border-radius:8px}
+textarea{min-height:112px;resize:vertical;display:block}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%233C6420' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--deep)}
+.opt:has(input:checked){border-color:var(--deep);background:#F6FBEF;font-weight:600}
+.bad input[type=text],.bad select,.bad textarea,.bad .opt{border-color:var(--err)}
+.msg{color:var(--err);font-size:15px;margin:6px 0 0}
+/* 물품은 가격표, 재능은 이용권 모양 */
+.card{background:var(--paper);margin-bottom:16px;border-radius:14px}
+.item .top{padding-left:50px;position:relative}
+.item .top::before{content:"";position:absolute;left:20px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px var(--leaf)}
+.talent .top{position:relative;border-bottom:2px dashed var(--line)}
+.talent .top::before,.talent .top::after{content:"";position:absolute;bottom:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.talent .top::before{left:-10px}.talent .top::after{right:-10px}
+.top{display:flex;align-items:center;gap:4px;padding:10px 12px 10px 20px;min-height:64px}
+.fold{flex:1;min-width:0;display:flex;gap:10px;align-items:baseline;text-align:left;background:none;border:0;padding:8px 0;cursor:pointer}
+.fold b{flex:none;font-weight:800}
+.fold span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.fold i{flex:none;margin-left:auto;font-style:normal;font-size:15px;color:var(--deep);font-weight:600}
+.del{flex:none;min-height:44px;padding:0 10px;background:none;border:0;color:var(--soft);font-size:15px;cursor:pointer}
+.body{padding:16px 20px 2px}
+.add{width:100%;min-height:54px;background:transparent;border:2px dashed var(--deep);border-radius:14px;color:var(--deep);font-weight:700;cursor:pointer}
+.add:hover{background:#E2F0D1}
+.pics{display:flex;flex-wrap:wrap;gap:10px}
+.pic{position:relative;width:88px;height:88px;border-radius:8px;background:var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.pic button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border:2px solid #fff;border-radius:50%;background:var(--ink);color:#fff;line-height:1;cursor:pointer}
+.pick{display:grid;place-items:center;width:88px;height:88px;border:1.5px dashed var(--field);border-radius:8px;color:var(--deep);font-weight:600;font-size:15px;cursor:pointer;position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick:focus-within{outline:3px solid var(--deep);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px}
+.bar p{flex:1;margin:0;line-height:1.4;font-size:15px;font-weight:600}
+.bar p.no{color:var(--err)}
+.go{flex:none;min-height:50px;padding:0 30px;border:0;border-radius:10px;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+.go:hover{background:#2E4F17}
+.go:disabled{opacity:.6;cursor:default}
+.done h2{font-size:27px;margin:0 0 10px}
+.done ul{list-style:none;padding:0;margin:24px 0}
+.done li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.done li b{flex:none;width:76px;color:var(--deep)}
+@media(prefers-reduced-motion:no-preference){.new{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>2청2진 선교바자회 물품 사전접수 <small>(~12/26 토요일까지)</small></h1></div></header>
+
+<form class="wrap" id="form" novalidate>
+  <div class="intro">
+    <p>안녕하세요 반가운 후원자님!<br>본 설문은 2청2진 선교바자회에 물품으로, 재능으로 후원하시는 분들을 위한 사전 조사입니다.</p>
+    <p>✅ 물품을 기부하실 예정이시라면 준비팀에서 미리 분류할 수 있도록 알려주시면 감사드리겠습니다!</p>
+    <p>✅ 또한 적극적인 재능 기부 신청을 통해 하나님께서 여러분에게 주신 달란트를 나눠주세요.<br><span class="ex">ex) 스냅 촬영, 축구 강의, 미용실 이용권, 헬스PT, 쿠킹클래스, ...</span></p>
+    <p>문의사항이 있으신 경우, 각 팀 목양 간사님들께 문의 부탁드립니다. :)</p>
+  </div>
+
+  <div class="q" data-k="name"><label for="name">후원자님의 성함을 알려주세요 <span class="hint">예) 김삼일</span></label>
+    <input type="text" id="name" maxlength="50" autocomplete="name"></div>
+  <div class="q" data-k="cohort"><label for="cohort">후원자님의 기수를 알려주세요</label>
+    <select id="cohort"><option value="">선택</option><option>34기</option><option>35기</option><option>36기</option><option>37기</option><option>38기</option><option>39기</option><option>40기</option><option>41기</option></select></div>
+  <fieldset class="q" data-k="team"><legend>후원자님의 소속팀을 알려주세요</legend><div class="opts two">
+    <label class="opt"><input type="radio" name="team" value="1팀 - 김의현 간사">1팀 - 김의현 간사</label>
+    <label class="opt"><input type="radio" name="team" value="2팀 - 채예원 간사">2팀 - 채예원 간사</label>
+    <label class="opt"><input type="radio" name="team" value="3팀 - 최찬호 간사">3팀 - 최찬호 간사</label>
+    <label class="opt"><input type="radio" name="team" value="4팀 - 김민수 간사">4팀 - 김민수 간사</label>
+    <label class="opt"><input type="radio" name="team" value="5팀 - 황유정 간사">5팀 - 황유정 간사</label>
+    <label class="opt"><input type="radio" name="team" value="6팀 - 임현주 간사">6팀 - 임현주 간사</label></div></fieldset>
+  <fieldset class="q" data-k="type"><legend>어떤 형태의 후원을 하시나요?? <span class="hint">여러 개 선택할 수 있어요.</span></legend><div class="opts">
+    <label class="opt"><input type="checkbox" name="type" value="item">물품 후원</label>
+    <label class="opt"><input type="checkbox" name="type" value="talent">재능 기부</label>
+    <label class="opt"><input type="checkbox" name="type" value="other">기타</label></div></fieldset>
+  <div class="q" data-k="other" id="otherBox" hidden><label for="other">기타 후원 내용</label><input type="text" id="other" maxlength="1000"></div>
+
+  <section id="itemSec" hidden><h2>후원 물품 정보 입력</h2><div class="list"></div>
+    <button type="button" class="add" data-add="item">+ 물품 하나 더 추가</button></section>
+  <section id="talentSec" hidden><h2>재능 기부 정보 입력</h2><div class="list"></div>
+    <button type="button" class="add" data-add="talent">+ 재능 하나 더 추가</button></section>
+</form>
+
+<div class="bar" id="bar"><div class="in"><p id="status" role="status"></p><button class="go" id="go" type="submit" form="form">제출</button></div></div>
+
+<main class="wrap done" id="done" hidden tabindex="-1"><h2>후원 접수가 완료되었습니다.</h2><p id="doneText"></p><ul id="doneList"></ul>
+  <button type="button" class="add" id="again">추가로 더 후원하기</button></main>
+
+<template id="item"><article class="card item new"><div class="top"><button type="button" class="fold" aria-expanded="true"><b></b><span></span><i>접기</i></button><button type="button" class="del">삭제</button></div><div class="body">
+  <div class="q" data-k="name"><label>어떤 물품을 후원하시나요?</label><input type="text" maxlength="200"></div>
+  <fieldset class="q" data-k="condition"><legend>물품의 사용감을 알려주세요!</legend><div class="opts">
+    <label class="opt"><input type="radio" value="거의 새 제품">거의 새 제품</label>
+    <label class="opt"><input type="radio" value="사용감 있지만 깨끗함">사용감 있지만 깨끗함</label>
+    <label class="opt"><input type="radio" value="사용감 많음">사용감 많음</label></div></fieldset>
+  <div class="q" data-k="price"><label>기부 물품의 희망 판매가를 알려주세요.</label><input type="text" maxlength="200"></div>
+  <div class="q" data-k="desc"><label>물품에 대해 설명해주세요! <span class="hint">ex) 어떤 브랜드의 제품인가요? 직접 만든건가요?</span></label><textarea maxlength="3000"></textarea></div>
+  <fieldset class="q" data-k="photos"><legend>(선택) 기부 물품의 사진을 첨부해주세요.</legend><div class="pics"><label class="pick">사진 추가<input type="file" accept="image/*" multiple aria-label="사진 추가"></label></div></fieldset>
+</div></article></template>
+
+<template id="talent"><article class="card talent new"><div class="top"><button type="button" class="fold" aria-expanded="true"><b></b><span></span><i>접기</i></button><button type="button" class="del">삭제</button></div><div class="body">
+  <div class="q" data-k="name"><label>어떤 달란트로 후원하시나요?? (ex. 레슨, 상담...)</label><input type="text" maxlength="200"></div>
+  <div class="q" data-k="capacity"><label>최대 몇명의 신청자를 받을 수 있나요?</label><input type="text" maxlength="200"></div>
+  <div class="q" data-k="fee"><label>신청 비용은 얼마인가요?</label><input type="text" maxlength="200"></div>
+  <div class="q" data-k="desc"><label>기부하실 재능에 대해 자세히 설명해주세요! <span class="hint">ex 1) 남성 전문 미용 경력 5년차가 해주는 디자인 컷
+ex 2) 따뜻한 ISFJ가 해주는 연애 상담</span></label><textarea maxlength="3000"></textarea></div>
+</div></article></template>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var API='https://script.google.com/macros/s/AKfycbxDLlMJ4RKbYmh-mCBa-DCFKp_TAKpfoPkeSTekLV1DAF37W14ASTt0dzlGwt8MdxU/exec';
+var MAX=20,MAXPIC=3,LABEL={item:'물품',talent:'재능'};
+var form=$('#form'),status=$('#status'),go=$('#go'),seq=0,busy=false,reading=0,subId=newId();
+
+function newId(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint8Array(10);crypto.getRandomValues(a);return[].map.call(a,function(n){return c[n%32]}).join('')}
+function on(t){return $('input[name=type][value='+t+']').checked}
+function cards(t){return $$('#'+t+'Sec .card')}
+function val(q){var r=$('input[type=radio]',q);if(r){r=$('input:checked',q);return r?r.value:''}return $('input,select,textarea',q).value.trim()}
+function get(card,k){return val($('[data-k='+k+']',card))}
+
+function add(t,focus){
+  if(cards(t).length>=MAX)return;
+  cards(t).forEach(function(c){if(!check(c,true))fold(c,true)});
+  var c=$('#'+t).content.firstElementChild.cloneNode(true),n=++seq;c.pics=[];
+  $$('.q',c).forEach(function(q){
+    var id='f'+n+q.dataset.k,l=$('label',q);
+    if(q.tagName==='DIV'){l.htmlFor=id;$('input,textarea',q).id=id}
+    $$('input[type=radio]',q).forEach(function(r){r.name=id});
+  });
+  $('#'+t+'Sec .list').appendChild(c);refresh();
+  if(focus){$('input',c).focus({preventScroll:true});c.scrollIntoView({block:'start'})}
+}
+function fold(c,yes){$('.body',c).hidden=yes;var f=$('.fold',c);f.setAttribute('aria-expanded',String(!yes));$('i',f).textContent=yes?'펼치기':'접기'}
+function refresh(){
+  var parts=[];
+  ['item','talent'].forEach(function(t){
+    var cs=cards(t);$('#'+t+'Sec').hidden=!on(t);
+    cs.forEach(function(c,i){$('.fold b',c).textContent=LABEL[t]+' '+(i+1);$('.fold span',c).textContent=get(c,'name');
+      var d=$('.del',c);d.hidden=cs.length<2;d.setAttribute('aria-label',LABEL[t]+' '+(i+1)+' 삭제')});
+    $('[data-add='+t+']').hidden=cs.length>=MAX;
+    if(on(t))parts.push(LABEL[t]+' '+cs.length+'건');
+  });
+  $('#otherBox').hidden=!on('other');if(on('other'))parts.push('기타');
+  if(!busy){status.className='';status.textContent=parts.join(' · ')}
+}
+
+/* quiet=true 이면 표시 없이 누락 개수만 센다 */
+function check(root,quiet){
+  var bad=0;
+  $$('.q',root).forEach(function(q){
+    if(q.dataset.k==='photos'||(root===form&&(q.closest('.card')||q.hidden)))return;
+    var ok=q.dataset.k==='type'?!!$('input:checked',q):!!val(q);
+    if(!ok)bad++;
+    if(!quiet)mark(q,ok?'':'필수 질문입니다.');
+  });
+  return bad;
+}
+function mark(q,text){
+  var m=$('.msg',q);q.classList.toggle('bad',!!text);
+  $$('input,select,textarea',q).forEach(function(e){text?e.setAttribute('aria-invalid','true'):e.removeAttribute('aria-invalid')});
+  if(!text){if(m)m.remove();return}
+  if(!m){m=document.createElement('p');m.className='msg';m.setAttribute('role','alert');q.appendChild(m)}
+  m.textContent=text;
+}
+
+/* 휴대폰 사진은 긴 변 1600px로 줄여서 전송 */
+function readPic(file){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(img.naturalWidth*s));cv.height=Math.max(1,Math.round(img.naturalHeight*s));
+    var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);var u=cv.toDataURL('image/jpeg',.82);
+    res({type:'image/jpeg',data:u.split(',')[1],url:u});
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);rej()};
+  img.src=url;
+})}
+function addPics(c,files){
+  var q=$('[data-k=photos]',c),room=MAXPIC-c.pics.length,over=files.length>room;
+  mark(q,over?'사진은 물품마다 '+MAXPIC+'장까지 첨부할 수 있어요.':'');
+  files.slice(0,room).forEach(function(f){
+    reading++;
+    readPic(f).then(function(p){if(c.pics.length<MAXPIC){c.pics.push(p);drawPics(c)}},function(){mark(q,'열 수 없는 사진이에요. JPG나 PNG로 첨부해주세요.')}).then(function(){reading--});
+  });
+}
+function drawPics(c){
+  $$('.pic',c).forEach(function(e){e.remove()});
+  var pick=$('.pick',c);pick.hidden=c.pics.length>=MAXPIC;
+  c.pics.forEach(function(p,i){
+    var d=document.createElement('div');d.className='pic';
+    var im=new Image();im.src=p.url;im.alt='첨부 사진 '+(i+1);
+    var b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','사진 '+(i+1)+' 삭제');
+    b.onclick=function(){c.pics.splice(c.pics.indexOf(p),1);mark($('[data-k=photos]',c),'');drawPics(c)};
+    d.appendChild(im);d.appendChild(b);pick.parentNode.insertBefore(d,pick);
+  });
+}
+
+form.addEventListener('input',function(e){
+  var q=e.target.closest('.q');if(!q||e.target.type==='file')return;
+  if(q.classList.contains('bad')&&(q.dataset.k==='type'?$('input:checked',q):val(q)))mark(q,'');
+  if(e.target.name==='type'&&e.target.checked&&LABEL[e.target.value]&&!cards(e.target.value).length)add(e.target.value);
+  refresh();
+});
+form.addEventListener('change',function(e){
+  if(e.target.type!=='file')return;
+  addPics(e.target.closest('.card'),[].slice.call(e.target.files));e.target.value='';
+});
+form.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('input'))e.preventDefault()});
+form.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.add)return add(b.dataset.add,true);
+  var c=b.closest('.card');if(!c)return;
+  if(b.classList.contains('fold'))fold(c,!$('.body',c).hidden);
+  if(b.classList.contains('del')){
+    var name=$('.fold b',c).textContent,filled=c.pics.length||$$('.q',c).some(function(q){return q.dataset.k!=='photos'&&val(q)});
+    if(filled&&!confirm(name+'에 입력한 내용을 삭제할까요?'))return;
+    c.remove();refresh();
+  }
+});
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();if(busy)return;
+  if(reading){status.className='no';status.textContent='사진을 불러오는 중이에요. 잠시 후 다시 눌러주세요.';return}
+  var bad=check(form);
+  ['item','talent'].forEach(function(t){if(on(t))cards(t).forEach(function(c){var n=check(c);if(n){bad+=n;fold(c,false)}})});
+  if(bad){
+    var q=$$('.q.bad',form).filter(function(x){return x.offsetParent})[0];
+    $('input,select,textarea',q).focus({preventScroll:true});q.scrollIntoView({block:'center'});
+    status.className='no';status.textContent='입력하지 않은 필수 질문이 '+bad+'개 있어요.';return;
+  }
+  var data={id:subId,name:get(form,'name'),cohort:get(form,'cohort'),team:get(form,'team'),
+    other:on('other')?get(form,'other'):'',
+    items:on('item')?cards('item').map(function(c){return{name:get(c,'name'),condition:get(c,'condition'),price:get(c,'price'),desc:get(c,'desc'),photos:c.pics.map(function(p){return{type:p.type,data:p.data}})}}):[],
+    talents:on('talent')?cards('talent').map(function(c){return{name:get(c,'name'),capacity:get(c,'capacity'),fee:get(c,'fee'),desc:get(c,'desc')}}):[]};
+  lock(true);
+  send(data).then(function(){lock(false);finish(data)},function(err){
+    lock(false);status.className='no';status.textContent='제출하지 못했어요. 입력한 내용은 그대로 있으니 다시 눌러주세요.';console.error(err);
+  });
+});
+/* 쿠키 없이 보내므로 구글 계정이 여러 개 로그인돼 있어도 영향이 없다. */
+function send(data){
+  return fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+    .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error)});
+}
+function lock(y){busy=y;go.disabled=y;form.inert=y;go.textContent=y?'제출 중':'제출';if(y){status.className='';status.textContent='창을 닫지 말고 잠시 기다려주세요.'}}
+function finish(d){
+  var ul=$('#doneList');ul.textContent='';
+  var line=function(k,v){var li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=k;s.textContent=v;li.appendChild(b);li.appendChild(s);ul.appendChild(li)};
+  d.items.forEach(function(x){line('물품 후원',x.name)});d.talents.forEach(function(x){line('재능 기부',x.name)});if(d.other)line('기타',d.other);
+  $('#doneText').textContent=d.name+' 후원자님, 감사합니다!';
+  form.hidden=true;$('#bar').hidden=true;$('#done').hidden=false;scrollTo(0,0);$('#done').focus({preventScroll:true});
+}
+$('#again').onclick=function(){ // 성함·기수·소속팀은 남기고 새 접수 시작
+  subId=newId();$$('.card').forEach(function(c){c.remove()});$$('input[name=type]').forEach(function(i){i.checked=false});$('#other').value='';
+  form.hidden=false;$('#bar').hidden=false;$('#done').hidden=true;refresh();$('[data-k=type]').scrollIntoView({block:'center'});
+};
+refresh();
+})();
+</script>
+</body>
+</html>
